@@ -32,36 +32,46 @@ if __name__ == '__main__':
     if roll == 1 or roll == 2:
         print_dramatic_text('You only move ' + str(roll) + ' steps ... yikes!')
         lives -= 1
+        print_dramatic_text('You now have two lives..')
     elif roll == 3 or roll == 4:
         print_dramatic_text('You move ' + str(roll) + ' steps ... yay!')
     else:
         print_dramatic_text('Wow! You moved ' + str(roll) + ' steps!')
 
+    player_steps = 0
+    
+
     input('Press Enter to roll a d6.')
     roll = random.randint(1, 6)
     draw_d6(roll)
 
     player_steps += roll
-    players_lives += lives
+    
 
     if roll == 1 or roll== 2: 
         lives -=1
-        print_dramatic_text (' There is now heavy traffic incoming!')
+        print_dramatic_text ('There is now heavy traffic incoming!')
+        print_dramatic_text ('You now have one life ... be careful!')
     elif roll == 3 or roll == 4 :
-        print_dramatic_text (' There is light traffic becareful!')
+        print_dramatic_text ('There is light traffic be careful!')
     else : 
         print_dramatic_text ('You have a clear street, roll to cross again!')
 
-    print_dramatic_text ('This is the last round, good luck making it across the road!')
+    print_dramatic_text ('The last round is coming up, good luck making it across the road!')
 
     input('Press Enter to roll a d6.')
     roll = random.randint(1, 6)
     draw_d6(roll)
 
     player_steps += roll
-    players_lives += lives
     
-
+    if roll == 1 or roll == 2: 
+        lives -=1
+        print_dramatic_text (' GAME OVER, YOU DIED :( ')
+    elif roll == 3 or roll == 4 :
+        print_dramatic_text ('You surived, but barely..')
+    else: 
+        print_dramatic_text ('YOU WON!')
 
     
 
